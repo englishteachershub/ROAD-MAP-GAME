@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Road Map Game - English Teachers Hub Theni</title>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:#0d1b2a}
+.root{font-family:'Nunito',sans-serif;min-height:100vh;background:linear-gradient(150deg,#0d1b2a,#1b2d45,#0d2238);padding:10px}
+.hdr{text-align:center;padding:10px 16px 8px;background:linear-gradient(90deg,#1a237e,#1565c0);border-radius:12px;margin-bottom:12px;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.hdr h1{color:#ffd54f;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}
+.hdr p{color:#90caf9;font-size:9px;margin-top:2px}
+.mwrap,.wwrap{max-width:500px;margin:0 auto}
+.mhead{text-align:center;color:#f1f5f9;font-size:20px;font-weight:900;margin-bottom:4px}
+.msub{text-align:center;color:#94a3b8;font-size:12px;margin-bottom:16px}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lcard{background:rgba(255,255,255,.06);border:2px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 10px 14px;cursor:pointer;transition:all .2s;text-align:center}
+.lcard:hover{transform:translateY(-3px) scale(1.02);background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.28)}
+.dbadge{display:inline-block;font-size:8px;font-weight:900;letter-spacing:1px;color:#fff;padding:2px 8px;border-radius:20px;margin-bottom:6px}
+.lc-em{font-size:26px;display:block;margin-bottom:4px}
+.lc-dt{font-size:13px;color:#e2e8f0;font-weight:800;margin-top:3px}
+.lc-st{font-size:10px;color:rgba(255,255,255,.5);margin-top:2px;font-weight:700}
+.lc-vc{font-size:8.5px;color:rgba(255,255,255,.35);margin-top:5px;line-height:1.5;text-align:left;padding:0 2px}
+.lc-ok{font-size:10px;color:#6bcb77;margin-top:5px;font-weight:800}
+.gwrap{max-width:540px;margin:0 auto}
+.gtop{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.backb{background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.15);color:#e2e8f0;padding:6px 13px;border-radius:8px;cursor:pointer;font-family:'Nunito',sans-serif;font-size:12px;font-weight:800}
+.backb:hover{background:rgba(255,255,255,.14)}
+.lbadge{flex:1;text-align:center;color:#e2e8f0;font-size:12px;font-weight:800}
+.prog{display:flex;gap:4px;align-items:center;justify-content:center;background:rgba(255,255,255,.05);border-radius:10px;padding:8px 10px;margin-bottom:10px;flex-wrap:wrap}
+.pd{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .3s;flex-shrink:0}
+.pd-done{background:#6bcb77;font-size:14px}
+.pd-active{background:#ffd43b;transform:scale(1.15);box-shadow:0 0 12px rgba(255,212,59,.5)}
+.pd-todo{background:rgba(255,255,255,.08);opacity:.5}
+.qbox{background:rgba(255,255,255,.06);border-radius:10px;padding:9px 14px;margin-bottom:10px;color:#bae6fd;font-size:12px;line-height:1.55;border-left:3px solid var(--lc)}
+.mapbox{background:#fff;border-radius:14px;padding:10px;margin-bottom:12px;box-shadow:0 6px 24px rgba(0,0,0,.3);overflow:hidden}
+.maplbl{font-size:10px;font-weight:800;color:#64748b;letter-spacing:1px;text-transform:uppercase;text-align:center;margin-bottom:7px}
+.chead{color:#7dd3fc;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px;text-align:center;margin-bottom:8px}
+.clist{display:flex;flex-direction:column;gap:8px}
+.ci{padding:12px 14px;border-radius:12px;border:2.5px solid;cursor:pointer;transition:transform .15s,box-shadow .15s;display:flex;align-items:center;gap:12px;user-select:none}
+.ci:hover:not(.cu):not(.cw){transform:translateX(6px);box-shadow:0 4px 18px rgba(0,0,0,.15)}
+.cu{opacity:.45;cursor:default;text-decoration:line-through;filter:grayscale(.5)}
+.cu:hover{transform:none!important;box-shadow:none!important}
+.cw{animation:shake .5s ease;border-color:#ef9a9a!important;background:#ffebee!important}
+.cdir{font-size:28px;flex-shrink:0;width:34px;text-align:center;line-height:1}
+.ctxt{flex:1;font-size:13.5px;font-weight:700;line-height:1.4;color:inherit}
+.cstatus{font-size:20px;flex-shrink:0}
+.hint{text-align:center;font-size:11px;color:rgba(255,255,255,.3);margin-top:7px;margin-bottom:2px}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(9px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.wbox{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12);border-radius:20px;padding:28px 18px}
+.wem{font-size:52px;display:block;margin-bottom:10px}
+.wt{color:#ffd54f;font-size:22px;font-weight:900;margin-bottom:6px}
+.ws{color:#93c5fd;font-size:13px;margin-bottom:20px;line-height:1.5}
+.wrev{background:rgba(255,255,255,.05);border-radius:12px;padding:14px;margin-bottom:20px;text-align:left}
+.wrh{color:#7dd3fc;font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;font-weight:800}
+.wrs{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.wrdir{font-size:22px;flex-shrink:0;width:28px;text-align:center}
+.wrt{color:#cbd5e1;font-size:12.5px;line-height:1.5;padding-top:2px}
+.wbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.wb{padding:10px 18px;border-radius:10px;border:none;cursor:pointer;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;transition:all .18s}
+.wb:hover{transform:translateY(-2px)}
+.wbp{background:#ffd54f;color:#1a1a1a}
+.wbs{background:rgba(255,255,255,.1);color:#e2e8f0;border:1.5px solid rgba(255,255,255,.2)}
+.foot{text-align:center;color:rgba(255,255,255,.2);font-size:9px;padding:14px 0 4px}
+@keyframes cfF{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@keyframes cfR{to{transform:translateY(110vh) rotate(-540deg);opacity:0}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function() {
+"use strict";
+var h = React.createElement;
+var useState = React.useState;
+
+/* ── Audio ───────────────────────────────────────────────────────────────── */
+var _ctx = null;
+function getCtx() { if (!_ctx) _ctx = new (window.AudioContext || window.webkitAudioContext)(); return _ctx; }
+function tone(f, t, d, v, dl) {
+  try {
+    var a = getCtx(), o = a.createOscillator(), g = a.createGain();
+    o.connect(g); g.connect(a.destination);
+    o.type = t; o.frequency.value = f; v = v||0.3; dl = dl||0;
+    g.gain.setValueAtTime(v, a.currentTime+dl);
+    g.gain.exponentialRampToValueAtTime(0.001, a.currentTime+dl+d);
+    o.start(a.currentTime+dl); o.stop(a.currentTime+dl+d+0.02);
+  } catch(e) {}
+}
+var sfx = {
+  correct: function() { [523,659,784].forEach(function(f,i){ tone(f,'sine',0.2,0.4,i*0.1); }); },
+  wrong:   function() { tone(180,'sawtooth',0.35,0.3,0); },
+  win:     function() { [523,587,659,698,784,880,1047].forEach(function(f,i){ tone(f,'sine',0.3,0.4,i*0.1); }); },
+  tap:     function() { tone(800,'square',0.05,0.15,0); }
+};
+
+/* ── Shuffle ──────────────────────────────────────────────────────────────── */
+function shuffle(arr) {
+  var a = arr.slice();
+  for (var i = a.length-1; i > 0; i--) {
+    var j = Math.floor(Math.random()*(i+1)); var tmp=a[i]; a[i]=a[j]; a[j]=tmp;
+  }
+  return a;
+}
+
+/* ── Confetti ─────────────────────────────────────────────────────────────── */
+var CC = ['#ff6b6b','#ffd93d','#6bcb77','#4d96ff','#ff922b','#cc5de8','#20c997'];
+function Confetti(p) {
+  if (!p.active) return null;
+  return h('div', {style:{position:'fixed',top:0,left:0,right:0,bottom:0,pointerEvents:'none',zIndex:9999,overflow:'hidden'}},
+    Array.from({length:70}, function(_,i) {
+      return h('div', {key:i, style:{
+        position:'absolute', left:(Math.random()*100)+'%', top:'-14px',
+        width:(5+Math.random()*9)+'px', height:(5+Math.random()*9)+'px',
+        background:CC[i%CC.length], borderRadius:i%3===0?'50%':'3px',
+        animation:(i%2===0?'cfF':'cfR')+' '+(2+Math.random()*2).toFixed(1)+'s '+(Math.random()*1.5).toFixed(1)+'s ease-in forwards'
+      }});
+    })
+  );
+}
+
+/* ── Trail ────────────────────────────────────────────────────────────────── */
+function trailSVG(route, s2r, step) {
+  var idx = s2r[Math.min(step, s2r.length-1)];
+  if (idx < 1) return '';
+  var pts = route.slice(0, idx+1).map(function(p){ return p.x+','+p.y; }).join(' ');
+  return '<polyline points="'+pts+'" fill="none" stroke="#ff6b35" stroke-width="4" stroke-dasharray="8,5" opacity="0.85" stroke-linecap="round"/>';
+}
+
+/* ── Map data (pre-built SVG strings) ────────────────────────────────────── */
+var STATIC_MAP = "<rect width=\"520\" height=\"310\" fill=\"#ddf0e4\"/><circle cx=\"20\" cy=\"16\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"20\" cy=\"48\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"20\" cy=\"80\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"20\" cy=\"112\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"20\" cy=\"144\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"20\" cy=\"176\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"20\" cy=\"208\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"20\" cy=\"240\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"20\" cy=\"272\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"20\" cy=\"304\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"60\" cy=\"16\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"60\" cy=\"48\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"60\" cy=\"80\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"60\" cy=\"112\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"60\" cy=\"144\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"60\" cy=\"176\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"60\" cy=\"208\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"60\" cy=\"240\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"60\" cy=\"272\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"60\" cy=\"304\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"100\" cy=\"16\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"100\" cy=\"48\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"100\" cy=\"80\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"100\" cy=\"112\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"100\" cy=\"144\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"100\" cy=\"176\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"100\" cy=\"208\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"100\" cy=\"240\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"100\" cy=\"272\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"100\" cy=\"304\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"140\" cy=\"16\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"140\" cy=\"48\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"140\" cy=\"80\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"140\" cy=\"112\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"140\" cy=\"144\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"140\" cy=\"176\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"140\" cy=\"208\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"140\" cy=\"240\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"140\" cy=\"272\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"140\" cy=\"304\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"180\" cy=\"16\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"180\" cy=\"48\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"180\" cy=\"80\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"180\" cy=\"112\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"180\" cy=\"144\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"180\" cy=\"176\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"180\" cy=\"208\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"180\" cy=\"240\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"180\" cy=\"272\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"180\" cy=\"304\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"220\" cy=\"16\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"220\" cy=\"48\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"220\" cy=\"80\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"220\" cy=\"112\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"220\" cy=\"144\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"220\" cy=\"176\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"220\" cy=\"208\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"220\" cy=\"240\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"220\" cy=\"272\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"220\" cy=\"304\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"260\" cy=\"16\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"260\" cy=\"48\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"260\" cy=\"80\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"260\" cy=\"112\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"260\" cy=\"144\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"260\" cy=\"176\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"260\" cy=\"208\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"260\" cy=\"240\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"260\" cy=\"272\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"260\" cy=\"304\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"300\" cy=\"16\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"300\" cy=\"48\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"300\" cy=\"80\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"300\" cy=\"112\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"300\" cy=\"144\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"300\" cy=\"176\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"300\" cy=\"208\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"300\" cy=\"240\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"300\" cy=\"272\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"300\" cy=\"304\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"340\" cy=\"16\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"340\" cy=\"48\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"340\" cy=\"80\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"340\" cy=\"112\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"340\" cy=\"144\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"340\" cy=\"176\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"340\" cy=\"208\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"340\" cy=\"240\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"340\" cy=\"272\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"340\" cy=\"304\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"380\" cy=\"16\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"380\" cy=\"48\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"380\" cy=\"80\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"380\" cy=\"112\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"380\" cy=\"144\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"380\" cy=\"176\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"380\" cy=\"208\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"380\" cy=\"240\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"380\" cy=\"272\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"380\" cy=\"304\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"420\" cy=\"16\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"420\" cy=\"48\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"420\" cy=\"80\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"420\" cy=\"112\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"420\" cy=\"144\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"420\" cy=\"176\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"420\" cy=\"208\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"420\" cy=\"240\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"420\" cy=\"272\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"420\" cy=\"304\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"460\" cy=\"16\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"460\" cy=\"48\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"460\" cy=\"80\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"460\" cy=\"112\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"460\" cy=\"144\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"460\" cy=\"176\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"460\" cy=\"208\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"460\" cy=\"240\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"460\" cy=\"272\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"460\" cy=\"304\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"500\" cy=\"16\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"500\" cy=\"48\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"500\" cy=\"80\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"500\" cy=\"112\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"500\" cy=\"144\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"500\" cy=\"176\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"500\" cy=\"208\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"500\" cy=\"240\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"500\" cy=\"272\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"500\" cy=\"304\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"540\" cy=\"16\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"540\" cy=\"48\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"540\" cy=\"80\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"540\" cy=\"112\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"540\" cy=\"144\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"540\" cy=\"176\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"540\" cy=\"208\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"540\" cy=\"240\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"540\" cy=\"272\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><circle cx=\"540\" cy=\"304\" r=\"1.5\" fill=\"#b0dcc0\" opacity=\"0.45\"/><rect x=\"0\" y=\"77\" width=\"520\" height=\"26\" fill=\"#c0c7cf\"/><rect x=\"0\" y=\"197\" width=\"520\" height=\"26\" fill=\"#c0c7cf\"/><rect x=\"67\" y=\"0\" width=\"26\" height=\"310\" fill=\"#c0c7cf\"/><rect x=\"247\" y=\"0\" width=\"26\" height=\"310\" fill=\"#c0c7cf\"/><rect x=\"427\" y=\"0\" width=\"26\" height=\"310\" fill=\"#c0c7cf\"/><line x1=\"5\" y1=\"90\" x2=\"66\" y2=\"90\" stroke=\"white\" stroke-width=\"2\" stroke-dasharray=\"11,9\" opacity=\"0.9\" stroke-linecap=\"round\"/><line x1=\"94\" y1=\"90\" x2=\"246\" y2=\"90\" stroke=\"white\" stroke-width=\"2\" stroke-dasharray=\"11,9\" opacity=\"0.9\" stroke-linecap=\"round\"/><line x1=\"274\" y1=\"90\" x2=\"426\" y2=\"90\" stroke=\"white\" stroke-width=\"2\" stroke-dasharray=\"11,9\" opacity=\"0.9\" stroke-linecap=\"round\"/><line x1=\"454\" y1=\"90\" x2=\"515\" y2=\"90\" stroke=\"white\" stroke-width=\"2\" stroke-dasharray=\"11,9\" opacity=\"0.9\" stroke-linecap=\"round\"/><line x1=\"5\" y1=\"210\" x2=\"66\" y2=\"210\" stroke=\"white\" stroke-width=\"2\" stroke-dasharray=\"11,9\" opacity=\"0.9\" stroke-linecap=\"round\"/><line x1=\"94\" y1=\"210\" x2=\"246\" y2=\"210\" stroke=\"white\" stroke-width=\"2\" stroke-dasharray=\"11,9\" opacity=\"0.9\" stroke-linecap=\"round\"/><line x1=\"274\" y1=\"210\" x2=\"426\" y2=\"210\" stroke=\"white\" stroke-width=\"2\" stroke-dasharray=\"11,9\" opacity=\"0.9\" stroke-linecap=\"round\"/><line x1=\"454\" y1=\"210\" x2=\"515\" y2=\"210\" stroke=\"white\" stroke-width=\"2\" stroke-dasharray=\"11,9\" opacity=\"0.9\" stroke-linecap=\"round\"/><line x1=\"80\" y1=\"5\" x2=\"80\" y2=\"76\" stroke=\"white\" stroke-width=\"2\" stroke-dasharray=\"11,9\" opacity=\"0.9\" stroke-linecap=\"round\"/><line x1=\"80\" y1=\"104\" x2=\"80\" y2=\"196\" stroke=\"white\" stroke-width=\"2\" stroke-dasharray=\"11,9\" opacity=\"0.9\" stroke-linecap=\"round\"/><line x1=\"80\" y1=\"224\" x2=\"80\" y2=\"308\" stroke=\"white\" stroke-width=\"2\" stroke-dasharray=\"11,9\" opacity=\"0.9\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"5\" x2=\"260\" y2=\"76\" stroke=\"white\" stroke-width=\"2\" stroke-dasharray=\"11,9\" opacity=\"0.9\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"104\" x2=\"260\" y2=\"196\" stroke=\"white\" stroke-width=\"2\" stroke-dasharray=\"11,9\" opacity=\"0.9\" stroke-linecap=\"round\"/><line x1=\"260\" y1=\"224\" x2=\"260\" y2=\"308\" stroke=\"white\" stroke-width=\"2\" stroke-dasharray=\"11,9\" opacity=\"0.9\" stroke-linecap=\"round\"/><line x1=\"440\" y1=\"5\" x2=\"440\" y2=\"76\" stroke=\"white\" stroke-width=\"2\" stroke-dasharray=\"11,9\" opacity=\"0.9\" stroke-linecap=\"round\"/><line x1=\"440\" y1=\"104\" x2=\"440\" y2=\"196\" stroke=\"white\" stroke-width=\"2\" stroke-dasharray=\"11,9\" opacity=\"0.9\" stroke-linecap=\"round\"/><line x1=\"440\" y1=\"224\" x2=\"440\" y2=\"308\" stroke=\"white\" stroke-width=\"2\" stroke-dasharray=\"11,9\" opacity=\"0.9\" stroke-linecap=\"round\"/><circle cx=\"80\" cy=\"90\" r=\"5\" fill=\"#ffd54f\" stroke=\"#f57f17\" stroke-width=\"1.5\"/><circle cx=\"260\" cy=\"90\" r=\"5\" fill=\"#ffd54f\" stroke=\"#f57f17\" stroke-width=\"1.5\"/><circle cx=\"440\" cy=\"90\" r=\"5\" fill=\"#ffd54f\" stroke=\"#f57f17\" stroke-width=\"1.5\"/><circle cx=\"80\" cy=\"210\" r=\"5\" fill=\"#ffd54f\" stroke=\"#f57f17\" stroke-width=\"1.5\"/><circle cx=\"260\" cy=\"210\" r=\"5\" fill=\"#ffd54f\" stroke=\"#f57f17\" stroke-width=\"1.5\"/><circle cx=\"440\" cy=\"210\" r=\"5\" fill=\"#ffd54f\" stroke=\"#f57f17\" stroke-width=\"1.5\"/><ellipse cx=\"80\" cy=\"210\" rx=\"22\" ry=\"11\" fill=\"#fff176\" stroke=\"#f57f17\" stroke-width=\"2\"/><text x=\"80\" y=\"214\" text-anchor=\"middle\" font-size=\"7\" fill=\"#5d3a00\" font-weight=\"700\">SIGNAL</text><text x=\"380\" y=\"73\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#546e7a\" font-weight=\"700\">NORTH STREET</text><text x=\"175\" y=\"193\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#546e7a\" font-weight=\"700\">MAIN ROAD</text><rect x=\"104\" y=\"24\" width=\"90\" height=\"48\" rx=\"5\" fill=\"#ffccbc\" stroke=\"#bf360c\" stroke-width=\"1.5\"/><text x=\"149\" y=\"44\" text-anchor=\"middle\" font-size=\"8\" fill=\"#4a1000\" font-weight=\"700\">HOSPITAL</text><text x=\"149\" y=\"57\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4a1000\" font-weight=\"700\">&#127973;</text><rect x=\"98\" y=\"118\" width=\"84\" height=\"42\" rx=\"5\" fill=\"#c8e6c9\" stroke=\"#388e3c\" stroke-width=\"1.5\"/><text x=\"140\" y=\"136\" text-anchor=\"middle\" font-size=\"8\" fill=\"#1b5e20\" font-weight=\"700\">PARK</text><text x=\"140\" y=\"150\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1b5e20\" font-weight=\"700\">&#127795;</text><rect x=\"308\" y=\"118\" width=\"84\" height=\"42\" rx=\"5\" fill=\"#e3f2fd\" stroke=\"#1565c0\" stroke-width=\"1.5\"/><text x=\"350\" y=\"136\" text-anchor=\"middle\" font-size=\"8\" fill=\"#0d2137\" font-weight=\"700\">SCHOOL</text><text x=\"350\" y=\"150\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0d2137\" font-weight=\"700\">&#127979;</text><rect x=\"452\" y=\"108\" width=\"60\" height=\"40\" rx=\"5\" fill=\"#b3e5fc\" stroke=\"#0277bd\" stroke-width=\"1.5\"/><text x=\"482\" y=\"126\" text-anchor=\"middle\" font-size=\"7.5\" fill=\"#003366\" font-weight=\"700\">LIBRARY</text><text x=\"482\" y=\"140\" text-anchor=\"middle\" font-size=\"9\" fill=\"#003366\" font-weight=\"700\">&#127963;</text><rect x=\"308\" y=\"238\" width=\"84\" height=\"40\" rx=\"5\" fill=\"#ffe0b2\" stroke=\"#e65100\" stroke-width=\"1.5\"/><text x=\"350\" y=\"255\" text-anchor=\"middle\" font-size=\"8\" fill=\"#3e1800\" font-weight=\"700\">MARKET</text><text x=\"350\" y=\"268\" text-anchor=\"middle\" font-size=\"9\" fill=\"#3e1800\" font-weight=\"700\">&#128722;</text><rect x=\"98\" y=\"238\" width=\"62\" height=\"36\" rx=\"5\" fill=\"#fffde7\" stroke=\"#f9a825\" stroke-width=\"1.5\"/><text x=\"129\" y=\"254\" text-anchor=\"middle\" font-size=\"7.5\" fill=\"#4a3000\" font-weight=\"700\">BUS STOP</text><text x=\"129\" y=\"267\" text-anchor=\"middle\" font-size=\"9\" fill=\"#4a3000\" font-weight=\"700\">&#128652;</text><rect x=\"222\" y=\"270\" width=\"76\" height=\"32\" rx=\"5\" fill=\"#e8f5e9\" stroke=\"#388e3c\" stroke-width=\"2\"/><text x=\"260\" y=\"284\" text-anchor=\"middle\" font-size=\"7.5\" fill=\"#1b5e20\" font-weight=\"700\">YOU ARE HERE</text>";
+var DEST_HL    = ["<rect x=\"98\" y=\"118\" width=\"84\" height=\"42\" rx=\"5\" fill=\"#a5d6a7\" stroke=\"#2e7d32\" stroke-width=\"2.5\"/><text x=\"140\" y=\"136\" text-anchor=\"middle\" font-size=\"8\" fill=\"#1b5e20\" font-weight=\"700\">PARK</text><text x=\"140\" y=\"150\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1b5e20\" font-weight=\"700\">&#127795;&#10003;</text>", "<rect x=\"308\" y=\"118\" width=\"84\" height=\"42\" rx=\"5\" fill=\"#a5d6a7\" stroke=\"#2e7d32\" stroke-width=\"2.5\"/><text x=\"350\" y=\"136\" text-anchor=\"middle\" font-size=\"8\" fill=\"#1b5e20\" font-weight=\"700\">SCHOOL</text><text x=\"350\" y=\"150\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1b5e20\" font-weight=\"700\">&#127979;&#10003;</text>", "<rect x=\"452\" y=\"108\" width=\"60\" height=\"40\" rx=\"5\" fill=\"#a5d6a7\" stroke=\"#2e7d32\" stroke-width=\"2.5\"/><text x=\"482\" y=\"126\" text-anchor=\"middle\" font-size=\"7.5\" fill=\"#1b5e20\" font-weight=\"700\">LIBRARY</text><text x=\"482\" y=\"140\" text-anchor=\"middle\" font-size=\"9\" fill=\"#1b5e20\" font-weight=\"700\">&#127963;&#10003;</text>", "<rect x=\"104\" y=\"24\" width=\"90\" height=\"48\" rx=\"5\" fill=\"#a5d6a7\" stroke=\"#2e7d32\" stroke-width=\"2.5\"/><text x=\"149\" y=\"44\" text-anchor=\"middle\" font-size=\"8\" fill=\"#1b5e20\" font-weight=\"700\">HOSPITAL</text><text x=\"149\" y=\"57\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1b5e20\" font-weight=\"700\">&#127973;&#10003;</text>"];
+var LEVELS     = [{"id": 1, "emoji": "&#127795;", "color": "#6bcb77", "cardBg": "#e8fff0", "destination": "Park", "destEmoji": "&#127795;", "hlIdx": 0, "question": "Guide the stranger to the Park!", "vocab": "Go straight &bull; Turn left &bull; Take the first right &bull; Destination on right", "steps": [{"text": "Go straight on Centre Road.", "dir": "&#11014;"}, {"text": "Turn left on Main Road.", "dir": "&#11013;"}, {"text": "Take the first right.", "dir": "&#11014;"}, {"text": "You will find Park on your right.", "dir": "&#127795;"}], "waypoints": [{"x": 260, "y": 286}, {"x": 260, "y": 210}, {"x": 160, "y": 210}, {"x": 80, "y": 155}, {"x": 140, "y": 139}], "routePoints": [{"x": 260, "y": 286}, {"x": 260, "y": 210}, {"x": 160, "y": 210}, {"x": 80, "y": 210}, {"x": 80, "y": 155}, {"x": 140, "y": 139}], "s2r": [0, 1, 2, 4, 5]}, {"id": 2, "emoji": "&#127979;", "color": "#4d96ff", "cardBg": "#e8f4ff", "destination": "School", "destEmoji": "&#127979;", "hlIdx": 1, "question": "Guide the stranger to the School!", "vocab": "Go straight &bull; Turn right &bull; Walk past on right &bull; First left &bull; Destination on left", "steps": [{"text": "Go straight on Centre Road.", "dir": "&#11014;"}, {"text": "Turn right on Main Road.", "dir": "&#10145;"}, {"text": "Walk past Market on your right.", "dir": "&#10145;"}, {"text": "Take the first left.", "dir": "&#11014;"}, {"text": "You will find School on your left.", "dir": "&#127979;"}], "waypoints": [{"x": 260, "y": 286}, {"x": 260, "y": 210}, {"x": 355, "y": 210}, {"x": 440, "y": 210}, {"x": 440, "y": 155}, {"x": 350, "y": 139}], "routePoints": [{"x": 260, "y": 286}, {"x": 260, "y": 210}, {"x": 355, "y": 210}, {"x": 440, "y": 210}, {"x": 440, "y": 155}, {"x": 350, "y": 139}], "s2r": [0, 1, 2, 3, 4, 5]}, {"id": 3, "emoji": "&#127963;", "color": "#ff922b", "cardBg": "#fff5e8", "destination": "Library", "destEmoji": "&#127963;", "hlIdx": 2, "question": "Guide the stranger to the Library!", "vocab": "Turn right &bull; Walk past on left &bull; Take first left &bull; Turn right &bull; Destination on right", "steps": [{"text": "Go straight on Centre Road.", "dir": "&#11014;"}, {"text": "Turn right on Main Road.", "dir": "&#10145;"}, {"text": "Walk past School on your left.", "dir": "&#10145;"}, {"text": "Take the first left.", "dir": "&#11014;"}, {"text": "Turn right on North Street.", "dir": "&#10145;"}, {"text": "You will find Library on your right.", "dir": "&#127963;"}], "waypoints": [{"x": 260, "y": 286}, {"x": 260, "y": 210}, {"x": 355, "y": 210}, {"x": 440, "y": 210}, {"x": 440, "y": 90}, {"x": 483, "y": 90}, {"x": 483, "y": 129}], "routePoints": [{"x": 260, "y": 286}, {"x": 260, "y": 210}, {"x": 355, "y": 210}, {"x": 440, "y": 210}, {"x": 440, "y": 90}, {"x": 483, "y": 90}, {"x": 483, "y": 129}], "s2r": [0, 1, 2, 3, 4, 5, 6]}, {"id": 4, "emoji": "&#127973;", "color": "#cc5de8", "cardBg": "#f8e8ff", "destination": "Hospital", "destEmoji": "&#127973;", "hlIdx": 3, "question": "Guide the stranger to the Hospital!", "vocab": "Turn left &bull; Walk past on right &bull; Signal &bull; North Street &bull; Destination on left", "steps": [{"text": "Go straight on Centre Road.", "dir": "&#11014;"}, {"text": "Turn left on Main Road.", "dir": "&#11013;"}, {"text": "Walk past Park on your right.", "dir": "&#11013;"}, {"text": "Turn right at the Signal.", "dir": "&#11014;"}, {"text": "Go straight.", "dir": "&#11014;"}, {"text": "Turn right on North Street.", "dir": "&#10145;"}, {"text": "You will find Hospital on your left.", "dir": "&#127973;"}], "waypoints": [{"x": 260, "y": 286}, {"x": 260, "y": 210}, {"x": 160, "y": 210}, {"x": 80, "y": 210}, {"x": 80, "y": 155}, {"x": 80, "y": 90}, {"x": 155, "y": 90}, {"x": 149, "y": 48}], "routePoints": [{"x": 260, "y": 286}, {"x": 260, "y": 210}, {"x": 160, "y": 210}, {"x": 80, "y": 210}, {"x": 80, "y": 155}, {"x": 80, "y": 90}, {"x": 155, "y": 90}, {"x": 149, "y": 48}], "s2r": [0, 1, 2, 3, 4, 5, 6, 7]}];
+var VW=520, VH=310;
+
+/* ── Direction → rotation angle (top-down car, 0deg = pointing EAST) ───── */
+function getAngle(wp, step) {
+  for (var i = Math.min(step, wp.length-1); i > 0; i--) {
+    var dx = wp[i].x - wp[i-1].x;
+    var dy = wp[i].y - wp[i-1].y;
+    if (Math.abs(dx) > Math.abs(dy)) return dx > 0 ? 0 : 180;
+    return dy > 0 ? 90 : 270;
+  }
+  return 270; /* default: face north */
+}
+
+/* ── MapWrapper ───────────────────────────────────────────────────────────── *
+ * Person = small top-down SVG car that ROTATES toward direction of travel.   *
+ * CENTERING = negative marginLeft / marginTop  (pure CSS layout, NO transform)*
+ * DIRECTION = rotate() only, completely isolated from positioning.           *
+ * This is the ONLY approach guaranteed to have zero moonwalk.                *
+ * ─────────────────────────────────────────────────────────────────────────── */
+function MapWrapper(p) {
+  var wp = p.wp, step = p.step, svg = p.svg;
+  var cur = wp[Math.min(step, wp.length-1)];
+  var angle = getAngle(wp, step);
+  return h('div', {style:{position:'relative',width:'100%',paddingTop:((VH/VW)*100).toFixed(2)+'%'}},
+    h('div', {style:{position:'absolute',top:0,left:0,right:0,bottom:0}},
+      h('svg', {viewBox:'0 0 520 310',width:'100%',height:'100%',
+                style:{display:'block'},
+                dangerouslySetInnerHTML:{__html:svg}}),
+      /* Anchor: animates left/top only. Zero size. overflow:visible. */
+      h('div', {style:{
+        position:'absolute',
+        left:(cur.x/VW*100).toFixed(3)+'%',
+        top:(cur.y/VH*100).toFixed(3)+'%',
+        width:0, height:0, overflow:'visible',
+        transition:'left 0.9s cubic-bezier(0.34,1.1,0.64,1), top 0.9s cubic-bezier(0.34,1.1,0.64,1)',
+        pointerEvents:'none', userSelect:'none', zIndex:10
+      }},
+        /* Car SVG: centered by marginLeft/marginTop (NOT transform). Rotated separately. */
+        h('svg', {
+          width:'36', height:'36', viewBox:'-18 -18 36 36',
+          style:{
+            position:'absolute',
+            marginLeft:'-18px',  /* center: pure layout offset, no transform */
+            marginTop: '-32px',  /* sit above waypoint dot */
+            transform: 'rotate('+angle+'deg)',
+            transition: 'transform 0.3s ease',
+            overflow: 'visible',
+            filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.6))'
+          }
+        },
+          /* Car body */
+          h('ellipse',  {cx:'0',cy:'0',rx:'12',ry:'7',fill:'#ff6b35',stroke:'white',strokeWidth:'1.5'}),
+          /* Windshield (front = right at 0deg) */
+          h('ellipse',  {cx:'5',cy:'0',rx:'6',ry:'5.5',fill:'rgba(180,220,255,0.75)',stroke:'white',strokeWidth:'1'}),
+          /* Arrow tip showing direction */
+          h('polygon',  {points:'16,0 9,-4 9,4',fill:'white',opacity:'0.95'}),
+          /* Rear window */
+          h('ellipse',  {cx:'-6',cy:'0',rx:'4',ry:'4',fill:'rgba(0,0,0,0.25)'}),
+          /* Wheels */
+          h('rect',{x:'-9',y:'-10',width:'9',height:'3',rx:'1.5',fill:'#222'}),
+          h('rect',{x:'2', y:'-10',width:'9',height:'3',rx:'1.5',fill:'#222'}),
+          h('rect',{x:'-9',y:'7', width:'9',height:'3',rx:'1.5',fill:'#222'}),
+          h('rect',{x:'2', y:'7', width:'9',height:'3',rx:'1.5',fill:'#222'})
+        )
+      )
+    )
+  );
+}
+
+/* ── Build SVG for current step ─────────────────────────────────────────── */
+function buildSVG(lv, step) {
+  var wp   = lv.waypoints;
+  var done = step >= wp.length - 1;
+  var dest = wp[wp.length-1];
+  var trail = trailSVG(lv.routePoints, lv.s2r, step);
+  var ring  = done ? '<circle cx="'+dest.x+'" cy="'+dest.y+'" r="14" fill="none" stroke="#2e7d32" stroke-width="3"/>' : '';
+  return STATIC_MAP + (done ? DEST_HL[lv.hlIdx] : '') + trail + ring;
+}
+
+/* ── Main Game ───────────────────────────────────────────────────────────── */
+function RoadMapGame() {
+  var s1=useState('menu'),  screen=s1[0],   setScreen=s1[1];
+  var s2=useState(0),       lvIdx=s2[0],    setLvIdx=s2[1];
+  var s3=useState(0),       step=s3[0],     setStep=s3[1];
+  var s4=useState([]),      cards=s4[0],    setCards=s4[1];
+  var s5=useState({}),      used=s5[0],     setUsed=s5[1];
+  var s6=useState(null),    wrongId=s6[0],  setWrongId=s6[1];
+  var s7=useState(false),   conf=s7[0],     setConf=s7[1];
+  var s8=useState({}),      doneMap=s8[0],  setDoneMap=s8[1];
+  var s9=useState(0),       wrongCnt=s9[0], setWrongCnt=s9[1];
+  var lv = LEVELS[lvIdx];
+
+  function startLevel(idx) {
+    sfx.tap(); setLvIdx(idx); setStep(0);
+    setCards(shuffle(LEVELS[idx].steps.map(function(_,i){ return i; })));
+    setUsed({}); setWrongId(null); setConf(false); setWrongCnt(0); setScreen('game');
+  }
+
+  function handleCard(cid) {
+    if (used[cid]) return; sfx.tap();
+    if (cid === step) {
+      sfx.correct();
+      var nu = Object.assign({}, used); nu[cid] = true; setUsed(nu); setWrongId(null);
+      var ns = step + 1;
+      if (ns >= lv.steps.length) {
+        setStep(ns);
+        setTimeout(function() {
+          sfx.win(); setConf(true); setScreen('win');
+          setDoneMap(function(prev) { var n=Object.assign({},prev); n[lvIdx]=true; return n; });
+          setTimeout(function() { setConf(false); }, 4500);
+        }, 950);
+      } else { setStep(ns); }
+    } else {
+      sfx.wrong(); setWrongId(cid); setWrongCnt(function(c){ return c+1; });
+      setTimeout(function() { setWrongId(null); }, 650);
+    }
+  }
+
+  var HDR = h('div', {className:'hdr'},
+    h('h1', null, '\u2726 English Teachers Hub Theni \u2726'),
+    h('p',  null, 'Universal Road Map Game')
+  );
+
+  /* MENU */
+  if (screen === 'menu') {
+    var diffs   = ['EASY','MEDIUM','HARD','HARDEST'];
+    var dcolors = ['#6bcb77','#4d96ff','#ff922b','#cc5de8'];
+    return h('div', {className:'root'}, h(Confetti,{active:conf}), HDR,
+      h('div', {className:'mwrap'},
+        h('div', {className:'mhead'}, '\uD83D\uDDFA\uFE0F Choose Your Level'),
+        h('div', {className:'msub'},  'One map \u2022 Four routes \u2022 Easy to Difficult'),
+        h('div', {className:'lgrid'},
+          LEVELS.map(function(l, i) {
+            return h('div', {key:l.id, className:'lcard',
+              style:{borderColor: doneMap[i] ? l.color+'99' : undefined},
+              onClick: function(){ startLevel(i); }},
+              h('div',  {className:'dbadge', style:{background:dcolors[i]}}, diffs[i]),
+              h('span', {className:'lc-em', dangerouslySetInnerHTML:{__html:l.emoji}}),
+              h('div',  {className:'lc-dt'}, l.destination),
+              h('div',  {className:'lc-st'}, l.steps.length+' instructions'),
+              h('div',  {className:'lc-vc', dangerouslySetInnerHTML:{__html:l.vocab}}),
+              doneMap[i] ? h('div',{className:'lc-ok'},'\u2705 Completed!') : null
+            );
+          })
+        ),
+        h('div', {className:'foot'}, 'T.S. RAMACHANDRAN, ELT, GHSS Erasakkanayakanur, Theni District')
+      )
+    );
+  }
+
+  /* WIN */
+  if (screen === 'win') {
+    return h('div', {className:'root'}, h(Confetti,{active:conf}), HDR,
+      h('div', {className:'wwrap', style:{textAlign:'center'}},
+        h('div', {className:'wbox'},
+          h('span', {className:'wem'}, '\uD83C\uDF89'),
+          h('div',  {className:'wt'}, 'Excellent! You Did It!'),
+          h('div',  {className:'ws'},
+            'Arrived at ',
+            h('span', {dangerouslySetInnerHTML:{__html: lv.destination+' '+lv.destEmoji}}),
+            wrongCnt===0 ? ' \u2014 Perfect! No mistakes! \uD83C\uDF1F' : ''
+          ),
+          h('div', {className:'wrev'},
+            h('div', {className:'wrh'}, '\u2705 Complete Route:'),
+            lv.steps.map(function(s,i) {
+              return h('div', {key:i, className:'wrs'},
+                h('div', {className:'wrdir', dangerouslySetInnerHTML:{__html:s.dir}}),
+                h('div', {className:'wrt'}, s.text)
+              );
+            })
+          ),
+          h('div', {className:'wbtns'},
+            h('button',{className:'wb wbs',onClick:function(){setScreen('menu');}}, '\uD83C\uDFE0 Menu'),
+            h('button',{className:'wb wbp',onClick:function(){startLevel(lvIdx);}}, '\uD83D\uDD04 Try Again'),
+            lvIdx < LEVELS.length-1
+              ? h('button',{className:'wb wbp',onClick:function(){startLevel(lvIdx+1);}}, 'Next Level \u2192')
+              : null
+          )
+        ),
+        h('div', {className:'foot'}, 'T.S. RAMACHANDRAN, ELT, GHSS Erasakkanayakanur, Theni District')
+      )
+    );
+  }
+
+  /* GAME */
+  var svg = buildSVG(lv, step);
+  return h('div', {className:'root'}, h(Confetti,{active:conf}), HDR,
+    h('div', {className:'gwrap'},
+      h('div', {className:'gtop'},
+        h('button', {className:'backb', onClick:function(){setScreen('menu');}}, '\u2190 Menu'),
+        h('div',    {className:'lbadge', dangerouslySetInnerHTML:{__html: lv.emoji+' Level '+lv.id+' \u2014 '+lv.destination}})
+      ),
+      h('div', {className:'prog'},
+        lv.steps.map(function(s,i) {
+          var cls = 'pd '+(i<step?'pd-done':i===step?'pd-active':'pd-todo');
+          return h('div', {key:i, className:cls,
+            dangerouslySetInnerHTML:{__html: i<step?'\u2713':s.dir}});
+        })
+      ),
+      h('div', {className:'qbox', style:{'--lc':lv.color}}, '\uD83D\uDCAC '+lv.question),
+      h('div', {className:'mapbox'},
+        h('div', {className:'maplbl'}, '\uD83D\uDDFA\uFE0F Watch the car move on the map!'),
+        h(MapWrapper, {wp:lv.waypoints, step:step, svg:svg})
+      ),
+      h('div', {className:'chead'}, '\uD83D\uDC47 Tap the NEXT correct instruction!'),
+      h('div', {className:'clist'},
+        cards.map(function(cid) {
+          var isUsed  = !!used[cid];
+          var isWrong = wrongId === cid;
+          var isLast  = cid === lv.steps.length - 1;
+          var s = lv.steps[cid];
+          return h('div', {key:cid,
+            className: 'ci'+(isUsed?' cu':'')+(isWrong?' cw':''),
+            style: {
+              background:   isUsed?'#f0f0f0':isWrong?'#ffebee':lv.cardBg,
+              borderColor:  isUsed?'#ddd'   :isWrong?'#ef9a9a':lv.color,
+              color:        isUsed?'#aaa'   :'#1a1a1a'
+            },
+            onClick: function(){ handleCard(cid); }},
+            isLast
+              ? h(React.Fragment, null,
+                  h('div', {className:'ctxt'}, s.text),
+                  h('div', {className:'cdir', style:{fontSize:'26px',marginLeft:'auto',opacity:isUsed?0.5:1},
+                    dangerouslySetInnerHTML:{__html: isUsed?'\u2705':isWrong?'\u274C':s.dir}})
+                )
+              : h(React.Fragment, null,
+                  h('div', {className:'cdir', style:{opacity:isUsed?0.5:1},
+                    dangerouslySetInnerHTML:{__html: s.dir}}),
+                  h('div', {className:'ctxt'}, s.text),
+                  h('span',{className:'cstatus'}, isUsed?'\u2705':isWrong?'\u274C':'')
+                )
+          );
+        })
+      ),
+      h('div', {className:'hint'},
+        'Step '+(Math.min(step+1,lv.steps.length))+' of '+lv.steps.length+
+        (wrongCnt>0 ? ' \u00B7 '+wrongCnt+' wrong attempt'+(wrongCnt>1?'s':'') : '')
+      ),
+      h('div', {className:'foot'}, 'T.S. RAMACHANDRAN, ELT, GHSS Erasakkanayakanur, Theni District')
+    )
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(h(RoadMapGame, null));
+})();
+</script>
+</body>
+</html>
